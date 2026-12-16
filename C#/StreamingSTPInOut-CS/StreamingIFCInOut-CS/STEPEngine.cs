@@ -6356,7 +6356,7 @@ namespace RDF
 		/// <summary>
 		/// 
 		/// </summary>
-		private static byte[] stringToBytes(int_t valueType, string value)
+		private static byte[]? stringToBytes(int_t valueType, string value)
 		{
 			switch (valueType)
 			{
@@ -8918,7 +8918,7 @@ namespace RDF
 		public static extern Int64 GetDatatypeProperty(Int64 rdfsResource, Int64 owlDatatypeProperty, out IntPtr values, out Int64 card);
 
 		[return: MarshalAs(UnmanagedType.U1)]
-		public static bool[] GetDatatypeProperty_inBool(Int64 rdfsResource, Int64 owlDatatypeProperty)
+		public static bool[]? GetDatatypeProperty_inBool(Int64 rdfsResource, Int64 owlDatatypeProperty)
 		{
 			System.Diagnostics.Debug.Assert(GetPropertyType(owlDatatypeProperty) == DATATYPEPROPERTY_TYPE_BOOLEAN);
 
@@ -8940,7 +8940,7 @@ namespace RDF
 			return null;
 		}
 
-		public static byte[] GetDatatypeProperty_inByte(Int64 rdfsResource, Int64 owlDatatypeProperty)
+		public static byte[]? GetDatatypeProperty_inByte(Int64 rdfsResource, Int64 owlDatatypeProperty)
 		{
 			System.Diagnostics.Debug.Assert(GetPropertyType(owlDatatypeProperty) == DATATYPEPROPERTY_TYPE_BYTE);
 
@@ -8958,7 +8958,7 @@ namespace RDF
 			return null;
 		}
 
-		public static Int64[] GetDatatypeProperty_inInt64(Int64 rdfsResource, Int64 owlDatatypeProperty)
+		public static Int64[]? GetDatatypeProperty_inInt64(Int64 rdfsResource, Int64 owlDatatypeProperty)
 		{
 			System.Diagnostics.Debug.Assert(GetPropertyType(owlDatatypeProperty) == DATATYPEPROPERTY_TYPE_INTEGER);
 
@@ -8976,7 +8976,7 @@ namespace RDF
 			return null;
 		}
 
-		public static double[] GetDatatypeProperty_inDouble(Int64 rdfsResource, Int64 owlDatatypeProperty)
+		public static double[]? GetDatatypeProperty_inDouble(Int64 rdfsResource, Int64 owlDatatypeProperty)
 		{
 			System.Diagnostics.Debug.Assert(GetPropertyType(owlDatatypeProperty) == DATATYPEPROPERTY_TYPE_DOUBLE);
 
@@ -8994,7 +8994,7 @@ namespace RDF
 			return null;
 		}
 
-		public static string[] GetDatatypeProperty_inString(Int64 rdfsResource, Int64 owlDatatypeProperty)
+		public static string[]? GetDatatypeProperty_inString(Int64 rdfsResource, Int64 owlDatatypeProperty)
 		{
 			System.Diagnostics.Debug.Assert(GetPropertyType(owlDatatypeProperty) == DATATYPEPROPERTY_TYPE_CHAR);
 
@@ -9104,7 +9104,7 @@ namespace RDF
 		[DllImport(libengine, EntryPoint = "GetObjectProperty")]
 		public static extern Int64 GetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty, out IntPtr values, out Int64 card);
 
-		public static Int64[] GetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty)
+		public static Int64[]? GetObjectProperty(Int64 rdfsResource, Int64 owlObjectProperty)
 		{
 			System.Diagnostics.Debug.Assert(GetPropertyType(owlObjectProperty) == OBJECTPROPERTY_TYPE);
 
@@ -9673,10 +9673,10 @@ namespace RDF
 		///	In case matrix is not allocated by the host the matrix is outdated the moment the same call is called again.
 		/// </summary>
 		[DllImport(libengine, EntryPoint = "GetConceptualFaceMatrix")]
-		public static extern double[] GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, out double matrix);
+		public static extern double[]? GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, out double matrix);
 
 		[DllImport(libengine, EntryPoint = "GetConceptualFaceMatrix")]
-		public static extern double[] GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, [Out] double[] matrix);
+		public static extern double[]? GetConceptualFaceMatrix(Int64 owlInstance, Int64 index, [Out] double[] matrix);
 
 		/// <summary>
 		///		GetConceptualFaceMaterial                               (https://rdf.bg/gkdoc/index.html?topic=GetConceptualFaceMaterial&lang=CS64)
